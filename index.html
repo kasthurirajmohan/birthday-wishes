@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>🎉 Happy Birthday Anna</title>
+<style>
+  html,body{
+    margin:0;padding:0;
+    height:100%;width:100%;
+    overflow:hidden;
+    font-family:"Poppins",sans-serif;
+    background:#0a0a14;
+    color:#fff;
+  }
+
+  /* Surprise Screen */
+  #surprise-screen{
+    position:fixed;inset:0;
+    background:radial-gradient(circle at center, #00111f 20%, #000814 100%);
+    display:flex;flex-direction:column;
+    justify-content:center;align-items:center;
+    z-index:999;text-align:center;
+    transition:opacity 1s ease;
+  }
+
+  #surprise-screen h2{
+    font-size:28px;
+    color:#fff;
+    text-shadow:0 0 12px #ffb3b3,0 0 25px #ff8080;
+    animation:glowText 2s infinite alternate;
+  }
+  @keyframes glowText{
+    from{text-shadow:0 0 10px #ff6b6b;}
+    to{text-shadow:0 0 30px #ffa36b;}
+  }
+
+  #start-btn{
+    background:linear-gradient(90deg,#ff6b6b,#ffa36b);
+    border:none;border-radius:30px;
+    color:#fff;
+    padding:15px 45px;
+    font-size:20px;
+    cursor:pointer;
+    animation:pulse 2s infinite;
+    box-shadow:0 0 25px rgba(255,107,107,0.6);
+    margin-top:20px;
+  }
+  @keyframes pulse{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.08);}
+  }
+
+  /* Card */
+  #card{
+    opacity:0;
+    transition:opacity 1.2s ease;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(145deg, #d4af37 10%, #f8e473 50%, #b8860b 90%);
+    text-align:center;
+    position:relative;
+  }
+
+  h1{
+    font-size:2.2rem;
+    background:linear-gradient(90deg,#fff8dc,#fff);
+    -webkit-background-clip:text;
+    color:transparent;
+    text-shadow:0 0 10px rgba(255,255,255,0.4);
+    margin:15px 0 10px 0;
+  }
+
+  p{
+    font-size:1rem;
+    color:#333;
+    font-weight:500;
+    margin-bottom:25px;
+    text-shadow:0 0 5px rgba(255,255,255,0.4);
+  }
+
+  .photo{
+  width:250px;
+  height:270px;
+  border-radius:50%;
+  overflow:hidden;
+  border:4px solid #fff8dc;
+  box-shadow:0 0 40px rgba(255,255,255,0.6);
+  margin-top:10px;  /* 👈 added to move photo slightly down */
+  margin-bottom:15px;
+  background:#fff8dc;
+  transition:all 0.5s ease;
+}
+
+  .photo img{
+    width:100%;height:100%;object-fit:cover;
+   
+    
+  }
+
+  #celebrate{
+    background:linear-gradient(90deg,#ff6b6b,#ffa36b);
+    border:none;border-radius:12px;
+    color:#fff;
+    padding:14px 38px;
+    font-size:18px;
+    cursor:pointer;
+    margin-top:15px;
+    box-shadow:0 0 25px rgba(255,107,107,0.5);
+    transition:transform 0.3s;
+  }
+  #birthday-text {
+  font-size:2.2rem;
+  background: linear-gradient(90deg, #fd4b4b, #ff8c00, #ff1493); /* gradient colors */
+  -webkit-background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 10px rgba(255,255,255,0.4);
+  margin: 15px 0 10px 0;
+}
+
+  #celebrate:hover{transform:scale(1.05);}
+
+  /* Balloons */
+  .balloon{
+    position:absolute;bottom:-100px;
+    width:60px;height:75px;
+    border-radius:50%;
+    text-align:center;
+    font-size:11px;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    opacity:0.9;
+    box-shadow:0 0 10px rgba(0,0,0,0.3);
+    padding:3px;
+  }
+  @keyframes float{
+    0%{transform:translateY(0) scale(1);}
+    100%{transform:translateY(-120vh) scale(1.1);}
+  }
+
+  canvas{position:absolute;inset:0;pointer-events:none;}
+
+  /* Responsive */
+  @media (max-width:600px){
+    h1{font-size:1.6rem;}
+    p{font-size:0.9rem;}
+    .photo{width:170px;height:190px;}
+    #celebrate{padding:12px 28px;font-size:16px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- Surprise screen -->
+<div id="surprise-screen">
+  <h2>🌟 Tap to Open Your Birthday Surprise 🌟</h2>
+  <button id="start-btn">Open 🎁</button>
+</div>
+
+<!-- Main Card -->
+<div id="card">
+  <canvas id="confetti"></canvas>
+
+  <!-- ⭐ Replace image below with your own ⭐ -->
+  <div class="photo">
+    <img src="Screenshot_2025-02-26-13-51-48-43_99c04817c0de5652397fc8b56c3b3817.jpg" alt="Anna">
+  </div>
+
+ <h1 id="birthday-text">Happy Birthday My Dear Udanpirappu 🎉</h1>
+  <p>Wishing you golden moments, endless joy, and love that shines brighter than gold 💛</p>
+
+  <button id="celebrate">Celebrate 🎈</button>
+
+  <!-- 🎵 Birthday Song -->
+  <audio id="music" src="Anna Birthday whatsapp status tamil  Happy birthday en Chella Annane MEO.mp3"></audio>
+</div>
+
+<script>
+const surprise=document.getElementById("surprise-screen");
+const card=document.getElementById("card");
+const startBtn=document.getElementById("start-btn");
+const music=document.getElementById("music");
+const celebrate=document.getElementById("celebrate");
+const confettiCanvas=document.getElementById("confetti");
+const ctx=confettiCanvas.getContext("2d");
+
+function resize(){confettiCanvas.width=innerWidth;confettiCanvas.height=innerHeight;}
+resize();window.onresize=resize;
+
+/* Reveal */
+startBtn.onclick=()=>{
+  surprise.style.opacity="0";
+  setTimeout(()=>{surprise.style.display="none";card.style.opacity="1";},1000);
+};
+
+/* Messages */
+const messages=[
+  "Keep Smiling 😊","Stay Happy 💖","Stay Blessed 🙏","Dream Big 🌈",
+  "You're Amazing 💐","Full of Joy 🌸","Stay Awesome 😎","Forever Young 💕",
+  "Sparkle On ✨","Be Yourself 🌼","Enjoy Your Day 🎂","Make a Wish 🌠",
+  "Celebrate Life 🎊","Always Loved 💞","Fun Moments 🧁","Pure Happiness 🥰",
+  "Stay Strong 💪","You're Special 🌺"
+];
+
+function randomColor(){
+  const c=["#f7c948","#fcd34d","#fde68a","#facc15","#fbbf24","#eab308"];
+  return c[Math.floor(Math.random()*c.length)];
+}
+
+/* Balloons */
+function createBalloon(){
+  const b=document.createElement("div");
+  b.className="balloon";
+  b.style.left=Math.random()*90+"%";
+  b.style.background=randomColor();
+  b.style.animation=`float ${7+Math.random()*5}s linear forwards`;
+  b.textContent=messages[Math.floor(Math.random()*messages.length)];
+  card.appendChild(b);
+  setTimeout(()=>b.remove(),12000);
+}
+
+/* Confetti */
+let confetti=[];
+function burst(){
+  for(let i=0;i<100;i++){
+    confetti.push({
+      x:innerWidth/2,
+      y:innerHeight/2,
+      vx:Math.random()*6-3,
+      vy:Math.random()*-6-2,
+      color:randomColor(),
+      life:100+Math.random()*50,
+      size:6+Math.random()*6
+    });
+  }
+}
+function update(){
+  ctx.clearRect(0,0,confettiCanvas.width,confettiCanvas.height);
+  confetti.forEach((p,i)=>{
+    p.x+=p.vx;p.y+=p.vy;p.vy+=0.05;p.life--;
+    ctx.fillStyle=p.color;
+    ctx.fillRect(p.x,p.y,p.size,p.size);
+    if(p.life<0) confetti.splice(i,1);
+  });
+  requestAnimationFrame(update);
+}
+update();
+
+/* Play once and spawn balloons until song ends */
+celebrate.onclick=()=>{
+  if(music.paused){
+    music.play();
+    burst();
+
+    // Keep balloons coming while song plays
+    const balloonInterval=setInterval(createBalloon,400);
+
+    // Stop when song ends
+    music.addEventListener("ended",()=>{
+      clearInterval(balloonInterval);
+    });
+  }
+};
+// Letter by letter animation for h1
+const birthdayText = document.getElementById("birthday-text");
+const fullText = birthdayText.textContent;
+birthdayText.textContent = ""; // Clear initially
+
+function showLetters(text, element, delay=200) {
+  let i = 0;
+  const interval = setInterval(() => {
+    element.textContent += text[i];
+    i++;
+    if (i >= text.length) clearInterval(interval);
+  }, delay);
+}
+
+// Call after card is shown
+startBtn.onclick = () => {
+  surprise.style.opacity = "0";
+  setTimeout(() => {
+    surprise.style.display = "none";
+    card.style.opacity = "1";
+    showLetters(fullText, birthdayText, 200); // 200ms per letter
+  }, 1000);
+};
+
+</script>
+
+</body>
+</html>
